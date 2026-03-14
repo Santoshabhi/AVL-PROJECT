@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AVL Tree Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>AVL Tree Analyzer</h1>
+      <p class="subtitle">Insert, delete, and explore a self-balancing binary search tree</p>
+    </header>
+
+    <!-- Control Panel -->
+    <section class="control-panel">
+      <div class="control-row">
+        <div class="input-wrap">
+          <label for="number-input">Numbers (comma-separated)</label>
+          <input type="text" id="number-input" placeholder="e.g. 50, 25, 75, 10, 30, 60, 80" />
+        </div>
+        <button type="button" id="insert-btn" class="btn btn-insert">Insert</button>
+      </div>
+      <div class="control-row">
+        <input type="text" id="delete-input" class="input-delete" placeholder="Value to delete" />
+        <button type="button" id="delete-btn" class="btn btn-delete">Delete</button>
+        <button type="button" id="reset-btn" class="btn btn-reset">Reset Tree</button>
+      </div>
+    </section>
+
+    <!-- Step explanation (shown when rotation occurs) -->
+    <section class="step-panel" id="step-panel" aria-live="polite">
+      <h2 class="step-title">Step</h2>
+      <p class="step-message" id="step-message">Insert or delete to see rebalancing steps.</p>
+    </section>
+
+    <main class="main">
+      <!-- Tree visualization (centered, zoomable) -->
+      <section class="viz-section">
+        <div class="tree-wrapper">
+          <div id="tree-container" class="tree-container">
+            <svg id="tree-svg"></svg>
+            <p id="empty-message" class="empty-message">Insert numbers to build the AVL tree.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Information panel -->
+      <aside class="info-panel">
+        <h2>Information</h2>
+        <div class="info-block">
+          <span class="info-label">Tree height</span>
+          <span id="tree-height" class="info-value">0</span>
+        </div>
+        <div class="info-block">
+          <span class="info-label">Last rotation</span>
+          <span id="last-rotation" class="info-value">—</span>
+        </div>
+        <div class="traversals">
+          <h3>Traversals</h3>
+          <div class="traversal-row">
+            <span class="traversal-label">Inorder</span>
+            <span id="inorder" class="traversal-value">—</span>
+          </div>
+          <div class="traversal-row">
+            <span class="traversal-label">Preorder</span>
+            <span id="preorder" class="traversal-value">—</span>
+          </div>
+          <div class="traversal-row">
+            <span class="traversal-label">Postorder</span>
+            <span id="postorder" class="traversal-value">—</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="avl.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
